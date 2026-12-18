@@ -1,0 +1,75 @@
+
+#include <stdio.h>
+#include <string.h>
+
+struct Student {
+    int id;
+    char name[50];
+    float marks;
+};
+
+int main() {
+    struct Student s[100];
+    int choice, count = 0, i, searchId;
+
+    while (1) {
+        printf("\n===== Student Management System =====\n");
+        printf("1. Add Student\n");
+        printf("2. Display Students\n");
+        printf("3. Search Student\n");
+        printf("4. Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+
+            case 1:
+                printf("Enter Student ID: ");
+                scanf("%d", &s[count].id);
+
+                printf("Enter Student Name: ");
+                scanf(" %49[^\n]", s[count].name);
+
+                printf("Enter Marks: ");
+                scanf("%f", &s[count].marks);
+
+                count++;
+                printf("Student added successfully!\n");
+                break;
+
+            case 2:
+                for (i = 0; i < count; i++) {
+                    printf("\nID: %d\n", s[i].id);
+                    printf("Name: %s\n", s[i].name);
+                    printf("Marks: %.2f\n", s[i].marks);
+                }
+                break;
+
+            case 3:
+                printf("Enter Student ID to search: ");
+                scanf("%d", &searchId);
+
+                for (i = 0; i < count; i++) {
+                    if (s[i].id == searchId) {
+                        printf("Student Found!\n");
+                        printf("Name: %s\n", s[i].name);
+                        printf("Marks: %.2f\n", s[i].marks);
+                        break;
+                    }
+                }
+
+                if (i == count)
+                    printf("Student not found!\n");
+                break;
+
+            case 4:
+                return 0;
+
+            default:
+                printf("Invalid choice!\n");
+        }
+    }
+
+    return 0;
+}
